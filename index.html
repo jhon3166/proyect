@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canciones Urbanas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Carrusel -->
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="1500">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{{ url_for('static', filename='i/ima6.jpg')}}" class="d-block w-100" alt="imagen">
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='i/ima4.jpg')}}" class="d-block w-100" alt="imagen">
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='i/ima1.jpg')}}" class="d-block w-100" alt="imagen">
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards sobre el carrusel -->
+  <div class="container position-absolute top-50 start-50 translate-middle text-center text-white">
+    <div class="row justify-content-center">
+      <h1 class="fw-bold mb-4 bg-dark bg-opacity-50 p-3 rounded">Bienvenido a mi página</h1>
+      <H2 class="fw-bold mb-4 bg-dark bg-opacity-50 p-3 rounded">Reproduce la que mas te Guste</H2>
+
+      <!-- CARD 1 -->
+      <div class="col-md-3 mx-2">
+        <div class="card">
+          <img src="{{ url_for('static', filename='i/im1.jpg')}}" class="card-img-top" alt="Lean">
+          <div class="card-body">
+            <h5 class="card-title">LEAN – Eladio Carrión ft. Milo Mae</h5>
+            <p class="card-text">Trap melódico con un toque introspectivo y elegante.</p>
+            <audio controls class="w-100">
+              <source src="{{ url_for('static', filename='audio/audio2.mp4') }}" type="audio/mp3">
+              Tu navegador no soporta el audio.
+            </audio>
+            <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modalLean">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-md-3 mx-2">
+        <div class="card">
+          <img src="{{ url_for('static', filename='i/im2.jpg')}}" class="card-img-top" alt="Hey Mister">
+          <div class="card-body">
+            <h5 class="card-title">HEY MISTER (Remix) – Jowell & Randy ft.</h5>
+            <p class="card-text">Una mezcla vibrante de reguetón y champeta caribeña.</p>
+            <audio controls class="w-100">
+              <source src="{{ url_for('static', filename='audio/audio1.mp4') }}" type="audio/mp3">
+              Tu navegador no soporta el audio.
+            </audio>
+            <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modalMister">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-md-3 mx-2">
+        <div class="card">
+          <img src="{{ url_for('static', filename='i/im3.jpg')}}" class="card-img-top" alt="Dile a tu amiga">
+          <div class="card-body">
+            <h5 class="card-title">DILE A TU AMIGA – Dálmata</h5>
+            <p class="card-text">Un clásico romántico del reguetón con ritmo suave.</p>
+            <audio controls class="w-100">
+              <source src="{{ url_for('static', filename='audio/audio3.mp4') }}" type="audio/mp3">
+              Tu navegador no soporta el audio.
+            </audio>
+            <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modalAmiga">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 1: LEAN -->
+  <div class="modal fade" id="modalLean" tabindex="-1" aria-labelledby="modalLeanLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLeanLabel">LEAN – Eladio Carrión ft. Milo Mae</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          “Lean” combina sonidos suaves del trap y R&B con letras reflexivas sobre la vida, la fama y las emociones. 
+          Eladio demuestra su versatilidad al transmitir sentimientos con ritmo y flow elegante.
+        </div>
+        <div class="modal-footer">
+          <a href="https://www.youtube.com/watch?v=Pu8LH6r-wOU&list=RDGMEM2VCIgaiSqOfVzBAjPJm-agVMPu8LH6r-wOU&index=1" target="_blank" class="btn btn-danger">Ver en YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HEY MISTER -->
+  <div class="modal fade" id="modalMister" tabindex="-1" aria-labelledby="modalMisterLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalMisterLabel">HEY MISTER (Remix)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          El remix de “Hey Mister” une a grandes figuras del reguetón y la champeta, creando un sonido caribeño 
+          lleno de energía, ritmo y sabor. Ideal para fiestas, mezcla culturas musicales de Puerto Rico y Colombia.
+        </div>
+        <div class="modal-footer">
+          <a href="https://www.youtube.com/watch?v=GmIN5GJP9II&list=RDGMEM2VCIgaiSqOfVzBAjPJm-agVMPu8LH6r-wOU&index=4" target="_blank" class="btn btn-danger">Ver en YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DILE A TU AMIGA -->
+  <div class="modal fade" id="modalAmiga" tabindex="-1" aria-labelledby="modalAmigaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalAmigaLabel">DILE A TU AMIGA – Dálmata</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          Un clásico del reguetón romántico, “Dile a tu amiga” expresa la nostalgia y los sentimientos 
+          de un amor indirecto. Su ritmo suave y su letra sincera la hacen inolvidable para los fans del género.
+        </div>
+        <div class="modal-footer">
+          <a href="https://www.youtube.com/watch?v=PsNHrf2UUTE&list=RDGMEM2VCIgaiSqOfVzBAjPJm-agVMPu8LH6r-wOU&index=8" target="_blank" class="btn btn-danger">Ver en YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
